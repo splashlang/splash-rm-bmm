@@ -1,0 +1,19 @@
++---------------------------------------------------------------------------------
+|    description:: Bmm_simple_statement class definition
+|    keywords::    openEHR Bmm model
+|    author::      Thomas Beale <thomas.beale@ArsSemantica.com>
+|    support::     https://openehr.atlassian.net/issues/
+|    copyright::   Copyright (c) 2026- openEHR Foundation <http://www.openEHR.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/License-2.0.html>
++---------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| Simple statement, i.e. statement with one logical element - a single expression, procedure
+| call etc.
+|
+abstract class Bmm_simple_statement
+    is_a Bmm_statement
+
+end

@@ -1,0 +1,32 @@
++---------------------------------------------------------------------------------
+|    description:: Bmm_indexed_container_type class definition
+|    keywords::    openEHR Bmm model
+|    author::      Thomas Beale <thomas.beale@ArsSemantica.com>
+|    support::     https://openehr.atlassian.net/issues/
+|    copyright::   Copyright (c) 2026- openEHR Foundation <http://www.openEHR.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/License-2.0.html>
++---------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| Meta-type of linear container type that indexes the contained items in the manner of a
+| standard Hash table, map or dictionary.
+|
+class Bmm_indexed_container_type
+    is_a Bmm_container_type
+
+feature_group ("access")
+
+    |
+    | Type of the element index, typically `String` or `Integer`, but may be a numeric type or
+    | indeed any type from which a hash value can be derived.
+    |
+    prop index_type : Bmm_simple_type ;
+
+    |
+    | Return full type name, e.g. `HashMap<String, Element>`.
+    |
+    func type_name : String ;
+
+end

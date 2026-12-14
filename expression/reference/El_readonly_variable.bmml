@@ -1,0 +1,31 @@
++---------------------------------------------------------------------------------
+|    description:: El_readonly_variable class definition
+|    keywords::    openEHR Bmm model
+|    author::      Thomas Beale <thomas.beale@ArsSemantica.com>
+|    support::     https://openehr.atlassian.net/issues/
+|    copyright::   Copyright (c) 2026- openEHR Foundation <http://www.openEHR.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/License-2.0.html>
++---------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| Meta-type of read-only variables, including routine parameter and the special variable
+| 'Self'.
+|
+class El_readonly_variable
+    is_a El_variable
+
+feature_group ("access")
+
+    |
+    | Variable definition to which this reference refers.
+    |
+    prop definition : Bmm_readonly_variable ;
+
+    |
+    | Defined to return False in all cases.
+    |
+    prop is_writable : Boolean ;
+
+end

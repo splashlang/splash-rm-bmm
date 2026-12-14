@@ -1,0 +1,30 @@
++---------------------------------------------------------------------------------
+|    description:: El_conditional_expression class definition
+|    keywords::    openEHR Bmm model
+|    author::      Thomas Beale <thomas.beale@ArsSemantica.com>
+|    support::     https://openehr.atlassian.net/issues/
+|    copyright::   Copyright (c) 2026- openEHR Foundation <http://www.openEHR.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/License-2.0.html>
++---------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| Conditional structure used in condition chain expressions. Evaluated by evaluating its
+| `condition`, which is a Boolean-returning expression, and if this returns True, the
+| result is the evaluation result of `expression`.
+|
+class El_conditional_expression<T: El_terminal>
+    is_a El_decision_branch<T>
+
+feature_group ("access")
+
+    |
+    | Boolean expression defining the condition of this decision branch.
+    |
+    prop condition : El_expression ;
+
+invariant
+    inv_condition_boolean: condition.is_boolean();
+
+end

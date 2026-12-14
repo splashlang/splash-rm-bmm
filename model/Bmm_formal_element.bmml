@@ -1,0 +1,40 @@
++---------------------------------------------------------------------------------
+|    description:: Bmm_formal_element class definition
+|    keywords::    openEHR Bmm model
+|    author::      Thomas Beale <thomas.beale@ArsSemantica.com>
+|    support::     https://openehr.atlassian.net/issues/
+|    copyright::   Copyright (c) 2026- openEHR Foundation <http://www.openEHR.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/License-2.0.html>
++---------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| A formal element having a name, type and a type-based signature.
+|
+abstract class Bmm_formal_element
+    is_a Bmm_model_element
+
+feature_group ("access")
+
+    |
+    | Declared or inferred static type of the entity.
+    |
+    prop type : Bmm_type ;
+
+    |
+    | True if this element can be null (Void) at execution time. May be interpreted as
+    | optionality in subtypes..
+    |
+    prop is_nullable : Boolean ;
+
+    |
+    | Formal signature of this element, in the form:
+    |
+    | `name [arg1_name: T_arg1, ...][:T_value]`
+    |
+    | Specific implementations in descendants.
+    |
+    func signature : Bmm_signature ;
+
+end

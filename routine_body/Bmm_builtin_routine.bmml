@@ -1,0 +1,18 @@
++---------------------------------------------------------------------------------
+|    description:: Bmm_external_routine class definition
+|    keywords::    openEHR Bmm model
+|    author::      Thomas Beale <thomas.beale@ArsSemantica.com>
+|    support::     https://openehr.atlassian.net/issues/
+|    copyright::   Copyright (c) 2026- openEHR Foundation <http://www.openEHR.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/License-2.0.html>
++---------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| Class representing a built-in routine; may carry meta-data.
+|
+class Bmm_builtin_routine
+    is_a Bmm_routine_specification
+
+end

@@ -1,0 +1,17 @@
++---------------------------------------------------------------------------------
+|    description:: Bmm_statement_item class definition
+|    keywords::    openEHR Bmm model
+|    author::      Thomas Beale <thomas.beale@ArsSemantica.com>
+|    support::     https://openehr.atlassian.net/issues/
+|    copyright::   Copyright (c) 2026- openEHR Foundation <http://www.openEHR.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/License-2.0.html>
++---------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| Abstract parent of statement types representing a locally defined routine body.
+|
+abstract class Bmm_statement_item
+
+end

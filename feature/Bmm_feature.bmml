@@ -1,0 +1,41 @@
++---------------------------------------------------------------------------------
+|    description:: Bmm_feature class definition
+|    keywords::    openEHR Bmm model
+|    author::      Thomas Beale <thomas.beale@ArsSemantica.com>
+|    support::     https://openehr.atlassian.net/issues/
+|    copyright::   Copyright (c) 2026- openEHR Foundation <http://www.openEHR.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/License-2.0.html>
++---------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| A module-scoped formal element.
+|
+abstract class Bmm_feature
+    is_a Bmm_formal_element
+
+feature_group ("access")
+
+    |
+    | True if this feature was synthesised due to generic substitution in an inherited type, or
+    | further constraining of a formal generic parameter.
+    |
+    prop is_synthesised_generic :? Boolean ;
+
+    |
+    | Extensions to feature-level meta-types.
+    |
+    prop feature_extensions :? List<Bmm_feature_extension> ;
+
+    |
+    | Group containing this feature.
+    |
+    prop group : Bmm_feature_group ;
+
+    |
+    | Model element within which an element is declared.
+    |
+    prop scope : Bmm_class ;
+
+end

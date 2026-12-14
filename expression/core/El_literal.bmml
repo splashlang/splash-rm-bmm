@@ -1,0 +1,31 @@
++---------------------------------------------------------------------------------
+|    description:: El_literal class definition
+|    keywords::    openEHR Bmm model
+|    author::      Thomas Beale <thomas.beale@ArsSemantica.com>
+|    support::     https://openehr.atlassian.net/issues/
+|    copyright::   Copyright (c) 2026- openEHR Foundation <http://www.openEHR.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/License-2.0.html>
++---------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| Literal value of any type known in the model, including primitive types. Defined via a
+| `Bmm_literal_value`.
+|
+class El_literal
+    is_a El_simple
+
+feature_group ("access")
+
+    |
+    | The reference item from which the value of this node can be computed.
+    |
+    prop value : Bmm_literal_value<Bmm_type> ;
+
+    |
+    | Return `value.type`.
+    |
+    func eval_type : Bmm_type ;
+
+end

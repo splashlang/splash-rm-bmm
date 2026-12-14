@@ -1,0 +1,26 @@
++---------------------------------------------------------------------------------
+|    description:: Bmm_self class definition
+|    keywords::    openEHR Bmm model
+|    author::      Thomas Beale <thomas.beale@ArsSemantica.com>
+|    support::     https://openehr.atlassian.net/issues/
+|    copyright::   Copyright (c) 2026- openEHR Foundation <http://www.openEHR.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/License-2.0.html>
++---------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| Meta-type for an automatically created variable referencing the current instance.
+| Typically called 'self' or 'this' in programming languages. Read-only.
+|
+class Bmm_self
+    is_a Bmm_readonly_variable
+
+feature_group ("access")
+
+    |
+    | Name of this model element.
+    |
+    prop name : String ;
+
+end

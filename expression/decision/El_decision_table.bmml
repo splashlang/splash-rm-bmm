@@ -1,0 +1,32 @@
++---------------------------------------------------------------------------------
+|    description:: El_decision_table class definition
+|    keywords::    openEHR Bmm model
+|    author::      Thomas Beale <thomas.beale@ArsSemantica.com>
+|    support::     https://openehr.atlassian.net/issues/
+|    copyright::   Copyright (c) 2026- openEHR Foundation <http://www.openEHR.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/License-2.0.html>
++---------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| Meta-type for decision tables. Generic on the meta-type of the `result` attribute of the
+| branches, to allow specialised forms of if/else and case structures to be created.
+|
+abstract class El_decision_table<T: El_terminal>
+    is_a El_terminal
+
+feature_group ("access")
+
+    |
+    | Members of the chain, equivalent to branches in an if/then/else chain and cases in a case
+    | statement.
+    |
+    prop items : List<El_decision_branch<T>> ;
+
+    |
+    | Result expression of conditional, if its `condition` evaluates to True.
+    |
+    prop else : T ;
+
+end

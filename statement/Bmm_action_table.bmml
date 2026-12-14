@@ -1,0 +1,32 @@
++---------------------------------------------------------------------------------
+|    description:: Bmm_action_table class definition
+|    keywords::    openEHR Bmm model
+|    author::      Thomas Beale <thomas.beale@ArsSemantica.com>
+|    support::     https://openehr.atlassian.net/issues/
+|    copyright::   Copyright (c) 2026- openEHR Foundation <http://www.openEHR.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/License-2.0.html>
++---------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| A specialised decision table whose outputs can only be procedure agents. In execution, the
+| matched agent will be invoked..
+|
+class Bmm_action_table
+    is_a Bmm_statement
+
+feature_group ("access")
+
+    |
+    | The set of conditional action items in this table.
+    |
+    prop items : List<Bmm_conditional_action> ;
+
+
+    |
+    | Else branch if needed.
+    |
+    prop else_statement :? Bmm_statement_item ;
+
+end

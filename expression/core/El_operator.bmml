@@ -1,0 +1,44 @@
++---------------------------------------------------------------------------------
+|    description:: El_operator class definition
+|    keywords::    openEHR Bmm model
+|    author::      Thomas Beale <thomas.beale@ArsSemantica.com>
+|    support::     https://openehr.atlassian.net/issues/
+|    copyright::   Copyright (c) 2026- openEHR Foundation <http://www.openEHR.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/License-2.0.html>
++---------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| Abstract parent of operator types.
+|
+abstract class El_operator
+    is_a El_expression
+
+feature_group ("access")
+
+    |
+    | True if the natural precedence of operators is overridden in the expression represented by
+    | this node of the expression tree. If True, parentheses should be introduced around the
+    | totality of the syntax expression corresponding to this operator node and its operands.
+    |
+    prop precedence_overridden : Boolean ;
+
+    |
+    | The symbol actually used in the expression, or intended to be used for serialisation. Must
+    | be a member of `Operator_def._symbols`.
+    |
+    prop symbol :? String ;
+
+    |
+    | Function call equivalent to this operator expression, inferred by matching operator
+    | against functions defined in interface of principal operand.
+    |
+    prop call : El_function_call ;
+
+    |
+    | Operator definition derived from `definition.operator_definition()`.
+    |
+    func operator_definition : Bmm_operator ;
+
+end

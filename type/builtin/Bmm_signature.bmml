@@ -1,0 +1,56 @@
++---------------------------------------------------------------------------------
+|    description:: Bmm_signature class definition
+|    keywords::    openEHR Bmm model
+|    author::      Thomas Beale <thomas.beale@ArsSemantica.com>
+|    support::     https://openehr.atlassian.net/issues/
+|    copyright::   Copyright (c) 2026- openEHR Foundation <http://www.openEHR.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/License-2.0.html>
++---------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| Built-in meta-type that expresses the type structure of any referenceable element of a
+| model. Consists of potential `arguments` and `result`, with constraints in descendants
+| determining the exact form.
+|
+class Bmm_signature
+    is_a Bmm_builtin_type
+
+feature_group ("definitions")
+
+    const Type_meta_name: String = "Signature";
+
+feature_group ("access")
+
+    |
+    | Output a type name of the form 'Type<ResultType>'.
+    | 
+    | TODO:
+    | "$typeBaseName${BmmSyntaxDefinitions.GENERIC_LEFT_DELIM}${resultType.typeName}${BmmSyntaxDefinitions.GENERIC_RIGHT_DELIM}"
+    |
+    func type_name : String
+        do
+            Result := "TODO";
+        ;
+
+    |
+    | Name of base generator class "Signature".
+    |
+    func type_base_name: String 
+        do
+            Result := Type_meta_name;
+        ;
+        
+    |
+    | Result type of signature.
+    |
+    prop result_type : Bmm_type ;
+
+    |
+    | Return the logical set (i.e. unique items) consisting of
+    | `argument_types.flattened_type_list_()` and `result_type.flattened_type_list_()`.
+    |
+    func flattened_type_list : List<String> ;
+
+end

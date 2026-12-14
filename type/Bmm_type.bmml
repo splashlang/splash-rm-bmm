@@ -1,0 +1,60 @@
++---------------------------------------------------------------------------------
+|    description:: Bmm_type class definition
+|    keywords::    openEHR Bmm model
+|    author::      Thomas Beale <thomas.beale@ArsSemantica.com>
+|    support::     https://openehr.atlassian.net/issues/
+|    copyright::   Copyright (c) 2026- openEHR Foundation <http://www.openEHR.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/License-2.0.html>
++---------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| Abstract idea of specifying a type in some context. This is not the same as 'defining' a
+| class. A type specification is essentially a reference of some kind, that defines the type
+| of an attribute, or function result or argument. It may include generic parameters that
+| might or might not be bound. See subtypes.
+|
+abstract class Bmm_type
+    is_a Bmm_entity
+
+feature_group ("access")
+
+    |
+    | Formal string form of the type as per Uml.
+    |
+    abstract func type_name : String ;
+
+    |
+    | Name of base generator class, i.e. excluding any generic parts if present.
+    |
+    abstract type_base_name: String ;
+    
+    |
+    | Signature form of the type name, which for generics includes generic parameter constrainer
+    | types E.g. `Interval<T:Ordered>`.
+    |
+    | Defaults to the value of `type_name()`.
+    |
+    func type_signature : String
+        do
+            Result := type_name;
+        ;
+
+    |
+    | Type with any container abstracted away; may be a formal generic type.
+    |
+    abstract func unitary_type : Bmm_unitary_type ;
+
+    |
+    | Type with any container abstracted away, and any formal parameter replaced by its
+    | effective constraint type.
+    |
+    abstract func effective_type : Bmm_effective_type ;
+
+    |
+    | Completely flattened list of type names, flattening out all generic parameters.
+    |
+    abstract func flattened_type_list : List<String> ;
+
+end

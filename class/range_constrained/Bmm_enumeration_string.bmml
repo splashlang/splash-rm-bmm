@@ -1,0 +1,25 @@
++---------------------------------------------------------------------------------
+|    description:: Bmm_enumeration_string class definition
+|    keywords::    openEHR Bmm model
+|    author::      Thomas Beale <thomas.beale@ArsSemantica.com>
+|    support::     https://openehr.atlassian.net/issues/
+|    copyright::   Copyright (c) 2026- openEHR Foundation <http://www.openEHR.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/License-2.0.html>
++---------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| String-based enumeration meta-type.
+|
+class Bmm_enumeration_string
+    is_a Bmm_enumeration
+
+feature_group ("access")
+
+    |
+    | Optional list of specific values. Must be 1:1 with `item_names` list.
+    |
+    prop item_values :? List<Bmm_string_value> ;
+
+end

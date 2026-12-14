@@ -1,0 +1,30 @@
++---------------------------------------------------------------------------------
+|    description:: Bmm_local_routine class definition
+|    keywords::    openEHR Bmm model
+|    author::      Thomas Beale <thomas.beale@ArsSemantica.com>
+|    support::     https://openehr.atlassian.net/issues/
+|    copyright::   Copyright (c) 2026- openEHR Foundation <http://www.openEHR.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/License-2.0.html>
++---------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| Meta-type for locally declared routine body.
+|
+class Bmm_routine_definition
+    is_a Bmm_routine_specification
+
+feature_group ("access")
+
+    |
+    | Local variables of the routine, if there is a body defined.
+    |
+    prop locals :? List<Bmm_local> ;
+
+    |
+    | Body of routine declaration.
+    |
+    prop body : Bmm_statement_block ;
+
+end

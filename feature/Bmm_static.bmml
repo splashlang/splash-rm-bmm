@@ -1,0 +1,21 @@
++---------------------------------------------------------------------------------
+|    description:: Bmm_static class definition
+|    keywords::    openEHR Bmm model
+|    author::      Thomas Beale <thomas.beale@ArsSemantica.com>
+|    support::     https://openehr.atlassian.net/issues/
+|    copyright::   Copyright (c) 2026- openEHR Foundation <http://www.openEHR.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/License-2.0.html>
++---------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| Meta-type for static (i.e. read-only) properties.
+|
+abstract class Bmm_static
+    is_a Bmm_instantiable_feature
+
+invariant
+    inv_not_nullable: ¬is_nullable;
+
+end

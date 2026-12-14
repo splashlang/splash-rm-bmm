@@ -1,0 +1,60 @@
++---------------------------------------------------------------------------------
+|    description:: Bmm_model_type class definition
+|    keywords::    openEHR Bmm model
+|    author::      Thomas Beale <thomas.beale@ArsSemantica.com>
+|    support::     https://openehr.atlassian.net/issues/
+|    copyright::   Copyright (c) 2026- openEHR Foundation <http://www.openEHR.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/License-2.0.html>
++---------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| A type that is defined by a class (or classes) in the model.
+|
+abstract class Bmm_model_type
+    is_a Bmm_effective_type
+
+feature_group ("access")
+
+    |
+    | Type signature includes value constraint.
+    |
+    func type_signature : String
+        do
+            Result := super.type_signature + value_constraint_signature;
+        ;
+
+    |
+    | Optional value-set constraint
+    |
+    prop value_constraint :? Bmm_value_set_spec ;
+
+    |
+    | Signature form of `value_constraint`, preceded by a space, if there is one; else empty.
+    |
+    func value_constraint_signature : String
+        ;
+
+    |
+    | Base class of this type.
+    |
+    prop base_class : Bmm_class ;
+
+    |
+    | Result = `base_class.name`.
+    |
+    func type_base_name : String
+        do
+            Result := base_class.name;
+        ;
+
+    |
+    | Result = `base_class.is_primitive`.
+    |
+    func is_primitive : Boolean
+        do
+            Result := base_class.is_primitive;
+        ;
+
+end

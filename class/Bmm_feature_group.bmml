@@ -1,0 +1,40 @@
++---------------------------------------------------------------------------------
+|    description:: Bmm_feature_group class definition
+|    keywords::    openEHR Bmm model
+|    author::      Thomas Beale <thomas.beale@ArsSemantica.com>
+|    support::     https://openehr.atlassian.net/issues/
+|    copyright::   Copyright (c) 2026- openEHR Foundation <http://www.openEHR.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/License-2.0.html>
++---------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| A logical group of features, with a name and set of properties that applies to the group.
+|
+class Bmm_feature_group
+
+feature_group ("access")
+
+    |
+    | Name of this feature group; defaults to 'feature'.
+    |
+    prop name : String ;
+
+    |
+    | Set of properties of this group, represented as name/value pairs. These are understood to
+    | apply logically to all of the features contained within the group.
+    |
+    prop properties : Map<String, String> ;
+
+    |
+    | Set of features in this group.
+    |
+    prop features :? List<Bmm_feature> ;
+
+    |
+    | Optional visibility to apply to all features in this group.
+    |
+    prop visibility :? Bmm_visibility ;
+
+end

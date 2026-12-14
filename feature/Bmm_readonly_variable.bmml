@@ -1,0 +1,22 @@
++---------------------------------------------------------------------------------
+|    description:: Bmm_readonly_variable class definition
+|    keywords::    openEHR Bmm model
+|    author::      Thomas Beale <thomas.beale@ArsSemantica.com>
+|    support::     https://openehr.atlassian.net/issues/
+|    copyright::   Copyright (c) 2026- openEHR Foundation <http://www.openEHR.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/License-2.0.html>
++---------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| Meta-type for writable variables, including routine parameters and the special variable
+| `Self`.
+|
+abstract class Bmm_readonly_variable
+    is_a Bmm_variable
+
+invariant
+    inv_not_nullable: ¬is_nullable;
+
+end

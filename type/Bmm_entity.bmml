@@ -1,0 +1,30 @@
++---------------------------------------------------------------------------------
+|    description:: Bmm_entity class definition
+|    keywords::    openEHR Bmm model
+|    author::      Thomas Beale <thomas.beale@ArsSemantica.com>
+|    support::     https://openehr.atlassian.net/issues/
+|    copyright::   Copyright (c) 2026- openEHR Foundation <http://www.openEHR.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/License-2.0.html>
++---------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| Common interface for class and type constructs.
+|
+abstract class Bmm_entity
+
+feature_group ("access")
+
+    |
+    | If true, indicates a type based on an abstract class, i.e. a type that cannot be directly
+    | instantiated.
+    |
+    abstract is_abstract : Boolean ;
+
+    |
+    | If True, indicates that a type based solely on primitive classes.
+    |
+    abstract is_primitive : Boolean ;
+
+end

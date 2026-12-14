@@ -1,0 +1,41 @@
++---------------------------------------------------------------------------------
+|    description:: Bmm_builtin_type class definition
+|    keywords::    openEHR Bmm model
+|    author::      Thomas Beale <thomas.beale@ArsSemantica.com>
+|    support::     https://openehr.atlassian.net/issues/
+|    copyright::   Copyright (c) 2026- openEHR Foundation <http://www.openEHR.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/License-2.0.html>
++---------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| Parent of built-in types, which are treated as being primitive and non-abstract.
+|
+abstract class Bmm_builtin_type
+    is_a Bmm_effective_type
+
+feature_group ("access")
+
+    |
+    | Return False.
+    |
+    func is_abstract : Boolean
+        do
+            Result := false;
+        ;
+
+    |
+    | Return True.
+    |
+    func is_primitive : Boolean
+        do
+            Result := true;
+        ;
+
+    |
+    | Return `base_name`.
+    |
+    func type_name : String ;
+
+end

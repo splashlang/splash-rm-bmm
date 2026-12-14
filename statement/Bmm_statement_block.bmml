@@ -1,0 +1,26 @@
++---------------------------------------------------------------------------------
+|    description:: Bmm_statement_block class definition
+|    keywords::    openEHR Bmm model
+|    author::      Thomas Beale <thomas.beale@ArsSemantica.com>
+|    support::     https://openehr.atlassian.net/issues/
+|    copyright::   Copyright (c) 2026- openEHR Foundation <http://www.openEHR.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/License-2.0.html>
++---------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| A statement 'block' corresponding to the programming language concept of the same name.
+| May be used to establish scope in specific languages.
+|
+class Bmm_statement_block
+    is_a Bmm_statement_item
+
+feature_group ("access")
+
+    |
+    | Child blocks of the current block.
+    |
+    prop items :? List<Bmm_statement_item> ;
+
+end

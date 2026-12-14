@@ -1,0 +1,39 @@
++---------------------------------------------------------------------------------
+|    description:: Bmm_property class definition
+|    keywords::    openEHR Bmm model
+|    author::      Thomas Beale <thomas.beale@ArsSemantica.com>
+|    support::     https://openehr.atlassian.net/issues/
+|    copyright::   Copyright (c) 2026- openEHR Foundation <http://www.openEHR.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/License-2.0.html>
++---------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| Meta-type of a writable property definition within a class definition of an object model.
+| The `is_composition` attribute indicates whether the property has sub-part or an
+| association semantics with respect to the owning class.
+|
+abstract class Bmm_property
+    is_a Bmm_instantiable_feature
+
+feature_group ("access")
+
+    |
+    | True if this property instance is a compositional sub-part of the owning class instance.
+    | Equivalent to 'composition' in Uml associations (but missing from Uml properties without
+    | associations) and also 'cascade-delete' semantics in Er schemas.
+    |
+    prop is_composition :? Boolean ;
+
+    |
+    | Interval form of `0..1`, `1..1` etc, derived from `is_nullable`.
+    |
+    func existence : Multiplicity_interval ;
+
+    |
+    | Name of this property to display in Ui.
+    |
+    func display_name : String ;
+
+end

@@ -1,0 +1,36 @@
++---------------------------------------------------------------------------------
+|    description:: Bmm_function class definition
+|    keywords::    openEHR Bmm model
+|    author::      Thomas Beale <thomas.beale@ArsSemantica.com>
+|    support::     https://openehr.atlassian.net/issues/
+|    copyright::   Copyright (c) 2026- openEHR Foundation <http://www.openEHR.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/License-2.0.html>
++---------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| A formal element with signature of the form: `name ({arg:TArg}*):TResult`. A function is a
+| computed (rather than data) element, generally assumed to be non-state-changing.
+|
+class Bmm_function
+    is_a Bmm_routine
+
+feature_group ("access")
+
+    |
+    | Optional details enabling a function to be represented as an operator in a syntactic
+    | representation.
+    |
+    prop operator_definition :? Bmm_operator ;
+
+    |
+    | Automatically created Result variable, usable in body and post-condition.
+    |
+    prop result : Bmm_result ;
+
+invariant
+    operator_validity: ∃operator_definition ⇒ arity ∈ {|1..2|};
+    inv_result_type: type = result.type;
+
+end

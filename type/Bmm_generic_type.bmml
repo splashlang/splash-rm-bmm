@@ -1,0 +1,66 @@
++---------------------------------------------------------------------------------
+|    description:: Bmm_generic_type class definition
+|    keywords::    openEHR Bmm model
+|    author::      Thomas Beale <thomas.beale@ArsSemantica.com>
+|    support::     https://openehr.atlassian.net/issues/
+|    copyright::   Copyright (c) 2026- openEHR Foundation <http://www.openEHR.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/License-2.0.html>
++---------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| Meta-type based on a non-container generic class, e.g. `Packet<Header>`.
+|
+class Bmm_generic_type
+    is_a Bmm_model_type
+
+feature_group ("access")
+
+    |
+    | Generic parameters of the `root_type` in this type specifier. The order must match the
+    | order of the owning class's formal generic parameter declarations, and the types may be
+    | defined types or formal parameter types.
+    |
+    prop generic_parameters : List<Bmm_unitary_type> ;
+
+    |
+    | Defining generic class of this type.
+    |
+    prop base_class : Bmm_generic_class ;
+
+    |
+    | Return the full name of the type including generic parameters, e.g. `Dv_interval<T>`,
+    | `Table<List<Thing>,String>`.
+    |
+    func type_name : String ;
+
+    |
+    | Signature form of the type, which for generics includes generic parameter constrainer
+    | types E.g. `Interval<T:Ordered>`.
+    |
+    func type_signature : String ;
+
+    |
+    | True if `base_class.is_abstract` or if any (non-open) parameter type is abstract.
+    |
+    func is_abstract : Boolean ;
+
+    |
+    | Result is `base_class.name` followed by names of all generic parameter type names, which
+    | may be open or closed.
+    |
+    func flattened_type_list : List<String> ;
+
+    |
+    | Returns True if there is any substituted generic parameter.
+    |
+    func is_partially_closed : Boolean ;
+
+    |
+    | True if all generic parameters from ancestor generic types have been substituted in this
+    | type.
+    |
+    func is_open : Boolean ;
+
+end

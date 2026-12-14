@@ -1,0 +1,35 @@
++---------------------------------------------------------------------------------
+|    description:: El_expression class definition
+|    keywords::    openEHR Bmm model
+|    author::      Thomas Beale <thomas.beale@ArsSemantica.com>
+|    support::     https://openehr.atlassian.net/issues/
+|    copyright::   Copyright (c) 2026- openEHR Foundation <http://www.openEHR.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/License-2.0.html>
++---------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| Abstract parent of all typed expression meta-types.
+|
+abstract class El_expression
+
+feature_group ("access")
+
+    |
+    | Meta-type of expression entity used in type-checking and evaluation.
+    |
+    | Effected in descendants.
+    |
+    func eval_type : Bmm_type ;
+
+    |
+    | True if `eval_type` is notionally Boolean (i.e. a `Bmm_simple_type` with `type_name()`
+    | = `Boolean`).
+    |
+    func is_boolean : Boolean
+        post_cond
+            result_validity: Result = (eval_type.type_name = "Boolean");
+        ;
+
+end

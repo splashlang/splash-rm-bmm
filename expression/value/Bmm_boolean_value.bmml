@@ -1,0 +1,26 @@
++---------------------------------------------------------------------------------
+|    description:: Bmm_boolean_value class definition
+|    keywords::    openEHR Bmm model
+|    author::      Thomas Beale <thomas.beale@ArsSemantica.com>
+|    support::     https://openehr.atlassian.net/issues/
+|    copyright::   Copyright (c) 2026- openEHR Foundation <http://www.openEHR.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/License-2.0.html>
++---------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| Meta-type for a literal Boolean value, for which `type` is fixed to the `Bmm_type`
+| representing `Boolean` and `value` is of type `Boolean`.
+|
+class Bmm_boolean_value
+    is_a Bmm_primitive_value<Bmm_unitary_type>
+
+feature_group ("access")
+
+    |
+    | Native Boolean value.
+    |
+    prop value : Boolean ;
+
+end

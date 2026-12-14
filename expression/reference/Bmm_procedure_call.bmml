@@ -1,0 +1,29 @@
++---------------------------------------------------------------------------------
+|    description:: Bmm_procedure_call class definition
+|    keywords::    openEHR Bmm model
+|    author::      Thomas Beale <thomas.beale@ArsSemantica.com>
+|    support::     https://openehr.atlassian.net/issues/
+|    copyright::   Copyright (c) 2026- openEHR Foundation <http://www.openEHR.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/License-2.0.html>
++---------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| A call made on a closed procedure agent. The method in Bmm via which external actions are
+| achieved from within a program.
+|
+class Bmm_procedure_call
+    is_a El_agent_call, Bmm_simple_statement
+
+feature_group ("access")
+
+    |
+    | The procedure agent being called.
+    |
+    prop agent : El_procedure_agent ;
+
+invariant
+    inv_valid_agent: agent.is_callable();
+
+end

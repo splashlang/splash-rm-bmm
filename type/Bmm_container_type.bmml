@@ -1,0 +1,101 @@
++---------------------------------------------------------------------------------
+|    description:: Bmm_container_type class definition
+|    keywords::    openEHR Bmm model
+|    author::      Thomas Beale <thomas.beale@ArsSemantica.com>
+|    support::     https://openehr.atlassian.net/issues/
+|    copyright::   Copyright (c) 2026- openEHR Foundation <http://www.openEHR.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/License-2.0.html>
++---------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| Meta-type that specifies linear containers with a generic parameter corresponding to the
+| type of contained item, and whose container type is a generic type such as `List<T>`,
+| `Set<T>` etc.
+|
+class Bmm_container_type
+    is_a Bmm_type
+
+feature_group ("access")
+
+    |
+    | The type of the container. This converts to the `root_type` in `Bmm_generic_type`.
+    |
+    prop container_class : Bmm_generic_class ;
+
+    |
+    | The container item type.
+    |
+    prop item_type : Bmm_unitary_type ;
+
+    |
+    | True indicates that order of the items in the container attribute is considered
+    | significant and must be preserved, e.g. across sessions, serialisation, deserialisation
+    | etc. Otherwise known as 'list' semantics.
+    |
+    prop is_ordered :? Boolean ;
+
+    |
+    | True indicates that only unique instances of items in the container are allowed. Otherwise
+    | known as 'set' semantics.
+    |
+    prop is_unique :? Boolean ;
+
+    |
+    | Return full type name, e.g. `List<Element>`.
+    |
+    func type_name : String
+        do
+            Result := container_class.name;
+        ;
+
+    |
+    | Name of base generator class, i.e. excluding any generic parts if present.
+    |
+    func type_base_name: String 
+        do
+            Result := container_class.name;
+        ;
+    
+    |
+    | True if the container type or item type is abstract.
+    |
+    func is_abstract : Boolean
+        do
+            Result := container_class.is_abstract;
+        ;
+
+    |
+    | Flattened list of type names of `item_type`, i.e. `item_type.flattened_type_list_()`.
+    |
+    func flattened_type_list : List<String>
+        do
+            Result := item_type.flattened_type_list;
+        ;
+
+    |
+    | Return `item_type`.
+    |
+    func unitary_type : Bmm_unitary_type
+        do
+            Result := item_type;
+        ;
+
+    |
+    | True if `item_type` is primitive.
+    |
+    func is_primitive : Boolean
+        do
+            Result := item_type.is_primitive;
+        ;
+
+    |
+    | Return `item_type.effective_type`.
+    |
+    func effective_type : Bmm_effective_type
+        do
+            Result := item_type.effective_type;
+        ;
+
+end

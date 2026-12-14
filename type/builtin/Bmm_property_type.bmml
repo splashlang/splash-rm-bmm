@@ -1,0 +1,22 @@
++---------------------------------------------------------------------------------
+|    description:: Bmm_property_type class definition
+|    keywords::    openEHR Bmm model
+|    author::      Thomas Beale <thomas.beale@ArsSemantica.com>
+|    support::     https://openehr.atlassian.net/issues/
+|    copyright::   Copyright (c) 2026- openEHR Foundation <http://www.openEHR.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/License-2.0.html>
++---------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| Meta-type for property and variable signatures.
+|
+class Bmm_property_type
+    is_a Bmm_signature
+
+feature_group ("definitions")
+
+    const Type_meta_name: String = "Property";
+
+end

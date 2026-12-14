@@ -1,0 +1,37 @@
++---------------------------------------------------------------------------------
+|    description:: Bmm_assignment class definition
+|    keywords::    openEHR Bmm model
+|    author::      Thomas Beale <thomas.beale@ArsSemantica.com>
+|    support::     https://openehr.atlassian.net/issues/
+|    copyright::   Copyright (c) 2026- openEHR Foundation <http://www.openEHR.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/License-2.0.html>
++---------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| Statement type representing an assignment from a value-generating source to a writable
+| entity, i.e. a variable reference or property.
+|
+| At the meta-model level, may be understood as an initialisation of an existing meta-model
+| instance.
+|
+class Bmm_assignment
+    is_a Bmm_simple_statement
+
+feature_group ("access")
+
+    |
+    | The target variable on the notional left-hand side of this assignment.
+    |
+    prop target : El_value_generator ;
+
+    |
+    | Source right hand side) of the assignment.
+    |
+    prop source : El_expression ;
+
+invariant
+    inv_target_writable: target.is_writable;
+
+end

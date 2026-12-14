@@ -1,0 +1,30 @@
++---------------------------------------------------------------------------------
+|    description:: El_static_ref class definition
+|    keywords::    openEHR Bmm model
+|    author::      Thomas Beale <thomas.beale@ArsSemantica.com>
+|    support::     https://openehr.atlassian.net/issues/
+|    copyright::   Copyright (c) 2026- openEHR Foundation <http://www.openEHR.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/License-2.0.html>
++---------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| Reference to a writable property, either a constant or computed.
+|
+class El_static_ref
+    is_a El_feature_ref
+
+feature_group ("access")
+
+    |
+    | Constant definition (within class).
+    |
+    prop definition : Bmm_static ;
+
+    |
+    | Defined to return False.
+    |
+    prop is_writable : Boolean ;
+
+end

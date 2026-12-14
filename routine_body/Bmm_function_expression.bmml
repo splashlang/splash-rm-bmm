@@ -1,0 +1,27 @@
++---------------------------------------------------------------------------------
+|    description:: Bmm_external_routine class definition
+|    keywords::    openEHR Bmm model
+|    author::      Thomas Beale <thomas.beale@ArsSemantica.com>
+|    support::     https://openehr.atlassian.net/issues/
+|    copyright::   Copyright (c) 2026- openEHR Foundation <http://www.openEHR.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/License-2.0.html>
++---------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| Class representing a short form routine definition for a function, that
+| can be optimised. Syntactically defined using:
+|      func(args...): Type = expression.
+|
+class Bmm_function_expression
+    is_a Bmm_routine_specification
+
+feature_group ("access")
+
+    |
+    | The expression body.
+    |
+    prop body: El_expression ;
+
+end

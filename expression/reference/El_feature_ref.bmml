@@ -1,0 +1,32 @@
++---------------------------------------------------------------------------------
+|    description:: El_feature_ref class definition
+|    keywords::    openEHR Bmm model
+|    author::      Thomas Beale <thomas.beale@ArsSemantica.com>
+|    support::     https://openehr.atlassian.net/issues/
+|    copyright::   Copyright (c) 2026- openEHR Foundation <http://www.openEHR.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/License-2.0.html>
++---------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| A reference that is scoped by a containing entity and requires a context qualifier if it
+| is not the currently scoping entity.
+|
+abstract class El_feature_ref
+    is_a El_value_generator
+
+feature_group ("access")
+
+    |
+    | Scoping expression, which must be a `El_value_generator`.
+    |
+    prop scoper :? El_value_generator ;
+
+    |
+    | Generated full reference name, consisting of scoping elements and `name` concatenated
+    | using dot notation.
+    |
+    func reference : String ;
+
+end

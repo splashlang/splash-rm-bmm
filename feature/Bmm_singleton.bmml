@@ -1,0 +1,25 @@
++---------------------------------------------------------------------------------
+|    description:: Bmm_singleton class definition
+|    keywords::    openEHR Bmm model
+|    author::      Thomas Beale <thomas.beale@ArsSemantica.com>
+|    support::     https://openehr.atlassian.net/issues/
+|    copyright::   Copyright (c) 2026- openEHR Foundation <http://www.openEHR.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/License-2.0.html>
++---------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| Meta-type for static value properties computed once by a function invocation.
+|
+class Bmm_singleton
+    is_a Bmm_static
+
+feature_group ("access")
+
+    |
+    | Generator of the value of this static property.
+    |
+    prop generator : Bmm_routine_definition ;
+
+end

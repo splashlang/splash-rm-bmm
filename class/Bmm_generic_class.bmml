@@ -1,0 +1,39 @@
++---------------------------------------------------------------------------------
+|    description:: Bmm_generic_class class definition
+|    keywords::    openEHR Bmm model
+|    author::      Thomas Beale <thomas.beale@ArsSemantica.com>
+|    support::     https://openehr.atlassian.net/issues/
+|    copyright::   Copyright (c) 2026- openEHR Foundation <http://www.openEHR.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/License-2.0.html>
++---------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| Definition of a generic class in an object model.
+|
+class Bmm_generic_class
+    is_a Bmm_class
+
+feature_group ("access")
+
+    |
+    | List of formal generic parameters, keyed by name. These are defined either directly on
+    | this class or by the inclusion of an ancestor class which is generic.
+    |
+    prop generic_parameters : Map<String, Bmm_parameter_type> ;
+
+    |
+    | Generate a fully open `Bmm_generic_type` instance that corresponds to this class
+    | definition
+    |
+    func type : Bmm_generic_type ;
+
+    |
+    | For a generic class, type to which generic parameter `a_name` conforms e.g. if this class
+    | is `Interval <T:Comparable>` then the Result will be the single type `Comparable`. For an
+    | unconstrained type `T`, the Result will be `Any`.
+    |
+    func generic_parameter_conformance_type (a_name : String) : String ;
+
+end

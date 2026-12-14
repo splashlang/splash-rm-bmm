@@ -1,0 +1,51 @@
++---------------------------------------------------------------------------------
+|    description:: Bmm_routine class definition
+|    keywords::    openEHR Bmm model
+|    author::      Thomas Beale <thomas.beale@ArsSemantica.com>
+|    support::     https://openehr.atlassian.net/issues/
+|    copyright::   Copyright (c) 2026- openEHR Foundation <http://www.openEHR.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/License-2.0.html>
++---------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| A feature defining a routine, scoped to a class.
+|
+abstract class Bmm_routine
+    is_a Bmm_feature
+
+feature_group ("access")
+
+    |
+    | Formal parameters of the routine.
+    |
+    prop parameters :? List<Bmm_parameter> ;
+
+    |
+    | Boolean conditions that must evaluate to True for the routine to execute correctly, May be
+    | used to generate exceptions if included in run-time build.
+    |
+    | A False pre-condition implies an error in the passed parameters.
+    |
+    prop pre_conditions :? List<Bmm_assertion> ;
+
+    |
+    | Boolean conditions that will evaluate to True if the routine executed correctly, May be
+    | used to generate exceptions if included in run-time build.
+    |
+    | A False post-condition implies an error (i.e. bug) in routine code.
+    |
+    prop post_conditions :? List<Bmm_assertion> ;
+
+    |
+    | Body of a routine, i.e. executable program content.
+    |
+    prop definition :? Bmm_routine_specification ;
+
+    |
+    | Return number of arguments of this routine.
+    |
+    func arity : Integer ;
+
+end

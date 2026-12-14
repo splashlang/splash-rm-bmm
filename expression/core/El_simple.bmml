@@ -1,0 +1,18 @@
++---------------------------------------------------------------------------------
+|    description:: El_simple class definition
+|    keywords::    openEHR Bmm model
+|    author::      Thomas Beale <thomas.beale@ArsSemantica.com>
+|    support::     https://openehr.atlassian.net/issues/
+|    copyright::   Copyright (c) 2026- openEHR Foundation <http://www.openEHR.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/License-2.0.html>
++---------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| Simple terminal, i.e. logically atomic expression element.
+|
+abstract class El_simple
+    is_a El_terminal
+
+end

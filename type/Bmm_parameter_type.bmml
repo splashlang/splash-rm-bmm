@@ -1,0 +1,86 @@
++---------------------------------------------------------------------------------
+|    description:: Bmm_parameter_type class definition
+|    keywords::    openEHR Bmm model
+|    author::      Thomas Beale <thomas.beale@ArsSemantica.com>
+|    support::     https://openehr.atlassian.net/issues/
+|    copyright::   Copyright (c) 2026- openEHR Foundation <http://www.openEHR.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/License-2.0.html>
++---------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| Definition of a generic parameter in a class definition of a generic type.
+|
+class Bmm_parameter_type
+    is_a Bmm_unitary_type
+
+feature_group ("access")
+
+    |
+    | Name of the parameter, e.g. 'T' etc. The name is limited to 1 character and upper-case.
+    |
+    prop name : String ;
+
+    |
+    | Optional conformance constraint that must be the name of a defined type.
+    |
+    prop type_constraint :? Bmm_effective_type ;
+
+    |
+    | If set, is the corresponding generic parameter definition in an ancestor class.
+    |
+    prop inheritance_precursor :? Bmm_parameter_type ;
+
+    |
+    | Result is either `conforms_to_type` or
+    | `inheritance_precursor.flattened_conforms_to_type`.
+    |
+    func flattened_conforms_to_type : Bmm_effective_type ;
+
+    |
+    | Signature form of the open type, including constrainer type if there is one, e.g.
+    | `T:Ordered`.
+    |
+    func type_signature : String ;
+
+    |
+    | Result = `False` - generic parameters are understood by definition to be non-primitive.
+    |
+    func is_primitive : Boolean ;
+
+    |
+    | Result = `False` - generic parameters are understood by definition to be non-abstract.
+    |
+    func is_abstract : Boolean ;
+
+    |
+    | Return `name`.
+    |
+    func type_name : String
+        do
+            Result := name;
+        ;
+    |
+    | Name of base generator class, i.e. excluding any generic parts if present.
+    |
+    func type_base_name: String 
+        do
+            Result := type_name;
+        ;
+        
+    |
+    | Result is either `flattened_conforms_to_type.flattened_type_list` or the `Any` type.
+    |
+    func flattened_type_list : List<String> ;
+
+    |
+    | Generate ultimate conformance type, which is either `flattened_conforms_to_type` or if
+    | not set, `'Any'`.
+    |
+    func effective_type : Bmm_effective_type ;
+
+invariant
+    inv_generic_name: name.count = 1 ∧ name.is_upper;
+
+end

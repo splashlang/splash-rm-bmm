@@ -1,0 +1,35 @@
++---------------------------------------------------------------------------------
+|    description:: Bmm_parameter_direction enumeration
+|    keywords::    openEHR Bmm model
+|    author::      Thomas Beale <thomas.beale@ArsSemantica.com>
+|    support::     https://openehr.atlassian.net/issues/
+|    copyright::   Copyright (c) 2026- openEHR Foundation <http://www.openEHR.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/License-2.0.html>
++---------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| Enumeration of parameter read/write direction values.
+|
+enumeration Bmm_parameter_direction
+    base_type String
+
+values
+
+    |
+    | Parameter is an input parameter, and treated as readonly by the receiving routine.
+    |
+    pd_in ("in");
+
+    |
+    | Parameter is an output parameter, treated as a reference to a writeable entity.
+    |
+    pd_out ("out");
+
+    |
+    | Parameter is an input and output parameter, treated as a readable and writeable reference.
+    |
+    pd_in_out ("in_out");
+
+end

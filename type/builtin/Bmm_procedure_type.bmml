@@ -1,0 +1,30 @@
++---------------------------------------------------------------------------------
+|    description:: Bmm_procedure_type class definition
+|    keywords::    openEHR Bmm model
+|    author::      Thomas Beale <thomas.beale@ArsSemantica.com>
+|    support::     https://openehr.atlassian.net/issues/
+|    copyright::   Copyright (c) 2026- openEHR Foundation <http://www.openEHR.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/License-2.0.html>
++---------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| Form of routine specific to procedure object signatures, with `result_type` being the
+| special Status meta-type
+|
+class Bmm_procedure_type
+    is_a Bmm_routine_type
+
+feature_group ("definitions")
+
+    const Type_meta_name: String = "Procedure";
+    
+feature_group ("access")
+
+    |
+    | Result type of a procedure.
+    |
+    prop result_type :? Bmm_unit_type ;
+
+end

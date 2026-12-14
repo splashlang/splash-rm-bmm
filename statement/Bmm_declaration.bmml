@@ -1,0 +1,35 @@
++---------------------------------------------------------------------------------
+|    description:: Bmm_declaration class definition
+|    keywords::    openEHR Bmm model
+|    author::      Thomas Beale <thomas.beale@ArsSemantica.com>
+|    support::     https://openehr.atlassian.net/issues/
+|    copyright::   Copyright (c) 2026- openEHR Foundation <http://www.openEHR.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/License-2.0.html>
++---------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| Declaration of a writable variable, associating a name with a type.
+|
+class Bmm_declaration
+    is_a Bmm_simple_statement
+
+feature_group ("access")
+
+    |
+    | Variable name.
+    |
+    prop name : String ;
+
+    |
+    | The declared type of the variable.
+    |
+    prop type : Bmm_type ;
+
+    |
+    | The meta-model representation of the declaration.
+    |
+    prop result : El_writable_variable ;
+
+end

@@ -1,0 +1,43 @@
++---------------------------------------------------------------------------------
+|    description:: Bmm_simple_type class definition
+|    keywords::    openEHR Bmm model
+|    author::      Thomas Beale <thomas.beale@ArsSemantica.com>
+|    support::     https://openehr.atlassian.net/issues/
+|    copyright::   Copyright (c) 2026- openEHR Foundation <http://www.openEHR.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/License-2.0.html>
++---------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| Type reference to a single type i.e. not generic or container type.
+|
+class Bmm_simple_type
+    is_a Bmm_model_type
+
+feature_group ("access")
+
+    |
+    | Defining class of this type.
+    |
+    prop base_class : Bmm_simple_class ;
+
+    |
+    | Result is `base_class.name`.
+    |
+    func type_name : String ;
+
+    |
+    | Result is `base_class.is_abstract`.
+    |
+    func is_abstract : Boolean
+        do
+            Result := base_class.is_abstract;
+        ;
+
+    |
+    | Result is `base_class.name` .
+    |
+    func flattened_type_list : List<String> ;
+
+end

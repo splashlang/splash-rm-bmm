@@ -1,0 +1,36 @@
++---------------------------------------------------------------------------------
+|    description:: El_tuple class definition
+|    keywords::    openEHR Bmm model
+|    author::      Thomas Beale <thomas.beale@ArsSemantica.com>
+|    support::     https://openehr.atlassian.net/issues/
+|    copyright::   Copyright (c) 2026- openEHR Foundation <http://www.openEHR.org>
+|    license::     Apache 2.0 <http://www.apache.org/licenses/License-2.0.html>
++---------------------------------------------------------------------------------
+
+import org.splashform:representation;
+
+|
+| Defines an array of optionally named items each of any type.
+|
+class El_tuple
+    is_a El_expression
+
+feature_group ("access")
+
+    |
+    | Items in the tuple, potentially with names. Typical use is to represent an argument list
+    | to routine call.
+    |
+    prop items :? List<El_tuple_item> ;
+
+    |
+    | Static type inferred from literal value.
+    |
+    prop type : Bmm_tuple_type ;
+
+    |
+    | Return `type`.
+    |
+    func eval_type : Bmm_type ;
+
+end

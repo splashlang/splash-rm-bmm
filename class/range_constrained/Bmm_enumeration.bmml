@@ -25,14 +25,13 @@ class Bmm_enumeration
 feature_group ("access")
 
     |
-    | The list of names of the enumeration. If no values are supplied, the integer values 0, 1,
-    | 2, ... are assumed.
+    | The values of the enumeration: the constants in its feature group `"values"`, in order.
     |
-    prop item_names :? List<String> ;
+    prop values : List<Bmm_constant> ;
 
     |
-    | Optional list of specific values. Must be 1:1 with `item_names` list.
+    | The literal values of the `values`, in order.
     |
-    prop item_values :? List<Bmm_primitive_value<Bmm_unitary_type>> ;
-
+    func primitive_values: List<Bmm_primitive_value<Bmm_simple_type>> ;
+    
 end

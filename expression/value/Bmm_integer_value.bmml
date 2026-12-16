@@ -14,7 +14,7 @@ import org.splashform:representation;
 | representing `Integer` and `value` is of type `Integer`.
 |
 class Bmm_integer_value
-    is_a Bmm_primitive_value<Bmm_unitary_type>
+    is_a Bmm_primitive_value<Bmm_simple_type>
 
 feature_group ("access")
 

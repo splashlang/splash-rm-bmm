@@ -18,8 +18,8 @@ class Bmm_enumeration_integer
 feature_group ("access")
 
     |
-    | Optional list of specific values. Must be 1:1 with `item_names` list.
+    | The literal values of the `values`, in order.
     |
-    prop item_values :? List<Bmm_integer_value> ;
+    func primitive_values: List<Bmm_integer_value> ;
 
 end
